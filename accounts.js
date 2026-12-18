@@ -1,27 +1,33 @@
 
 const SocialAccounts = {
-  accounts: [],
+  accounts: JSON.parse(localStorage.getItem("socialAccounts") || "[]"),
+
+  save() {
+    localStorage.setItem("socialAccounts", JSON.stringify(this.accounts));
+  },
 
   addAccount(platform, accountName) {
     const account = {
       id: Date.now(),
-      platform: platform,
+      platform,
       name: accountName,
       connected: false
     };
 
     this.accounts.push(account);
+    this.save();
     return account;
   },
 
   getAccounts() {
-    return this.accounts;
+    return [...this.accounts];
   },
 
   removeAccount(id) {
     this.accounts = this.accounts.filter(
-      account => account.id !== id
+      account => account.id !== Number(id)
     );
+    this.save();
   },
 
   getCount() {

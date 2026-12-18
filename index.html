@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Social Manager</title>
+
   <link rel="stylesheet" href="style.css">
 
   <script src="settings.js" defer></script>
@@ -13,53 +14,46 @@
   <script src="dashboard.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-
 <body>
-  <header>
-    <h1>AI Social Manager</h1>
-    <p>One App • All Social Media</p>
-  </header>
 
-  <main>
-    <h2>আমার ড্যাশবোর্ড</h2>
+<header>
+  <h1>AI Social Manager</h1>
+  <p>One App • All Social Media</p>
+</header>
 
-    <div class="card">
-      <h3>YouTube</h3>
-      <p>চ্যানেল পরিচালনা ও ভিডিও প্রকাশ</p>
-      <button onclick="Dashboard.connect('YouTube')">
-        Connect YouTube
-      </button>
-    </div>
+<main>
+  <h2>আমার ড্যাশবোর্ড</h2>
 
-    <div class="card">
-      <h3>Facebook</h3>
-      <p>পেজ ও পোস্ট পরিচালনা</p>
-      <button onclick="Dashboard.connect('Facebook')">
-        Connect Facebook
-      </button>
-    </div>
+  <div class="card">
+    <h3>YouTube</h3>
+    <p>চ্যানেল পরিচালনা ও ভিডিও প্রকাশ</p>
+    <button onclick="Dashboard.connect('YouTube')">Connect YouTube</button>
+  </div>
 
-    <div class="card">
-      <h3>Instagram</h3>
-      <p>রিলস ও পোস্ট পরিচালনা</p>
-      <button onclick="Dashboard.connect('Instagram')">
-        Connect Instagram
-      </button>
-    </div>
+  <div class="card">
+    <h3>Facebook</h3>
+    <p>পেজ ও পোস্ট পরিচালনা</p>
+    <button onclick="Dashboard.connect('Facebook')">Connect Facebook</button>
+  </div>
 
-    <div class="card">
-      <h3>AI Content Manager</h3>
-      <p>কনটেন্ট তৈরি ও অটোমেশন</p>
-      <button onclick="generateContent()">
-        Generate Content
-      </button>
-    </div>
+  <div class="card">
+    <h3>Instagram</h3>
+    <p>রিলস ও পোস্ট পরিচালনা</p>
+    <button onclick="Dashboard.connect('Instagram')">Connect Instagram</button>
+  </div>
 
-    <div class="card">
-      <h3>Account Management</h3>
-      <p>সংযুক্ত অ্যাকাউন্ট পরিচালনার ব্যবস্থা</p>
-      <p>Accounts: <span id="accountCount">0</span></p>
-    </div>
-  </main>
+  <div class="card">
+    <h3>AI Content Manager</h3>
+    <p>কনটেন্ট তৈরির ডেমো</p>
+    <button onclick="generateContent()">Generate Content</button>
+  </div>
+
+  <div class="card">
+    <h3>আমার অ্যাকাউন্ট</h3>
+    <p>মোট অ্যাকাউন্ট: <span id="accountCount">0</span></p>
+    <div id="accountList"></div>
+  </div>
+
+</main>
 </body>
 </html>

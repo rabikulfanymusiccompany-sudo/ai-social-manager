@@ -11,9 +11,11 @@
   <script src="settings.js" defer></script>
   <script src="accounts.js" defer></script>
   <script src="content.js" defer></script>
+  <script src="generator.js" defer></script>
   <script src="dashboard.js" defer></script>
   <script src="script.js" defer></script>
 </head>
+
 <body>
 
 <header>
@@ -27,25 +29,33 @@
   <div class="card">
     <h3>YouTube</h3>
     <p>চ্যানেল পরিচালনা ও ভিডিও প্রকাশ</p>
-    <button onclick="Dashboard.connect('YouTube')">Connect YouTube</button>
+    <button onclick="Dashboard.connect('YouTube')">
+      Connect YouTube
+    </button>
   </div>
 
   <div class="card">
     <h3>Facebook</h3>
     <p>পেজ ও পোস্ট পরিচালনা</p>
-    <button onclick="Dashboard.connect('Facebook')">Connect Facebook</button>
+    <button onclick="Dashboard.connect('Facebook')">
+      Connect Facebook
+    </button>
   </div>
 
   <div class="card">
     <h3>Instagram</h3>
     <p>রিলস ও পোস্ট পরিচালনা</p>
-    <button onclick="Dashboard.connect('Instagram')">Connect Instagram</button>
+    <button onclick="Dashboard.connect('Instagram')">
+      Connect Instagram
+    </button>
   </div>
 
   <div class="card">
     <h3>AI Content Manager</h3>
-    <p>কনটেন্ট তৈরির ডেমো</p>
-    <button onclick="generateContent()">Generate Content</button>
+    <p>কনটেন্ট তৈরি</p>
+    <button onclick="generateContent()">
+      Generate Content
+    </button>
   </div>
 
   <div class="card">
@@ -55,5 +65,6 @@
   </div>
 
 </main>
+
 </body>
 </html>

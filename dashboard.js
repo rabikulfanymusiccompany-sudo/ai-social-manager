@@ -1,43 +1,63 @@
 
 const Dashboard = {
   init() {
-    this.updateAccountCount();
-    console.log("AI Social Manager Ready");
+    this.renderAccounts();
   },
 
   connect(platform) {
-    const accountName = prompt(
-      platform + " অ্যাকাউন্টের নাম লিখুন:"
-    );
+    const accountName = prompt(platform + " অ্যাকাউন্টের নাম লিখুন:");
 
-    if (!accountName || !accountName.trim()) {
-      return;
-    }
-
-    if (!window.SocialAccounts) {
-      alert("Account Manager পাওয়া যায়নি।");
-      return;
-    }
+    if (!accountName || !accountName.trim()) return;
 
     SocialAccounts.addAccount(platform, accountName.trim());
-    this.updateAccountCount();
+    this.renderAccounts();
 
-    alert(
-      platform + " অ্যাকাউন্টের নাম ডেমো হিসেবে সংরক্ষিত হয়েছে।\n\nএটি এখনো আসল অ্যাকাউন্ট সংযোগ নয়।"
-    );
+    alert(platform + " নামটি ডেমো হিসেবে সংরক্ষিত হয়েছে।");
   },
 
-  updateAccountCount() {
-    const countElement = document.getElementById("accountCount");
+  removeAccount(id) {
+    if (!confirm("এই অ্যাকাউন্টটি তালিকা থেকে মুছবেন?")) return;
 
-    if (countElement && window.SocialAccounts) {
-      countElement.textContent = SocialAccounts.getCount();
+    SocialAccounts.removeAccount(id);
+    this.renderAccounts();
+  },
+
+  renderAccounts() {
+    const list = document.getElementById("accountList");
+    const count = document.getElementById("accountCount");
+
+    if (!list || !count) return;
+
+    const accounts = SocialAccounts.getAccounts();
+    count.textContent = accounts.length;
+
+    list.innerHTML = "";
+
+    if (accounts.length === 0) {
+      list.textContent = "এখনো কোনো অ্যাকাউন্ট যোগ করা হয়নি।";
+      return;
     }
+
+    accounts.forEach(account => {
+      const item = document.createElement("div");
+      item.className = "card";
+
+      const name = document.createElement("p");
+      name.textContent = account.platform + " : " + account.name;
+
+      const remove = document.createElement("button");
+      remove.textContent = "Remove";
+      remove.onclick = () => this.removeAccount(account.id);
+
+      item.appendChild(name);
+      item.appendChild(remove);
+      list.appendChild(item);
+    });
   }
 };
 
 window.Dashboard = Dashboard;
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", () => {
   Dashboard.init();
 });

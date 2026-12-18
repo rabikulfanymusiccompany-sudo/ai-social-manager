@@ -12,6 +12,7 @@
   <script src="accounts.js" defer></script>
   <script src="content.js" defer></script>
   <script src="generator.js" defer></script>
+  <script src="generator-ui.js" defer></script>
   <script src="dashboard.js" defer></script>
   <script src="script.js" defer></script>
 </head>
@@ -53,10 +54,12 @@
   <div class="card">
     <h3>AI Content Manager</h3>
     <p>কনটেন্ট তৈরি</p>
-    <button onclick="generateContent()">
+    <button onclick="document.getElementById('generatorArea').scrollIntoView({behavior:'smooth'})">
       Generate Content
     </button>
   </div>
+
+  <div id="generatorArea" class="card"></div>
 
   <div class="card">
     <h3>আমার অ্যাকাউন্ট</h3>

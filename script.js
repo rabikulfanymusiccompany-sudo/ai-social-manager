@@ -1,41 +1,51 @@
 
-function connectYouTube() {
-  alert("YouTube-এর আসল সংযোগ পরবর্তী ধাপে যুক্ত হবে।");
-}
+const App = {
 
-function connectFacebook() {
-  alert("Facebook-এর আসল সংযোগ পরবর্তী ধাপে যুক্ত হবে।");
-}
+  init() {
+    console.log("AI Social Manager Ready");
 
-function connectInstagram() {
-  alert("Instagram-এর আসল সংযোগ পরবর্তী ধাপে যুক্ত হবে।");
-}
+    if (window.Dashboard) {
+      Dashboard.init();
+    }
 
-function generateContent() {
-  const topic = prompt("কোন বিষয় নিয়ে পোস্ট তৈরি করতে চান?");
+    if (window.GeneratorUI) {
+      GeneratorUI.init();
+    }
+  },
 
-  if (!topic || !topic.trim()) {
-    return;
-  }
+  connect(platform) {
+    if (window.Dashboard) {
+      Dashboard.connect(platform);
+    } else {
+      alert("Dashboard প্রস্তুত নয়।");
+    }
+  },
 
-  if (!window.ContentManager) {
-    alert("Content Manager এখনো প্রস্তুত নয়।");
-    return;
-  }
+  generateContent() {
+    const topic = prompt("কোন বিষয় নিয়ে কনটেন্ট তৈরি করতে চান?");
 
-  const result = ContentManager.createPost(topic, "bn");
+    if (!topic || !topic.trim()) return;
 
-  if (result.success) {
+    if (!window.AIGenerator) {
+      alert("AI Generator প্রস্তুত নয়।");
+      return;
+    }
+
+    const result = AIGenerator.generate(topic);
+
+    if (!result) return;
+
     alert(
-      "শিরোনাম:\n" + result.title +
-      "\n\nবর্ণনা:\n" + result.description +
-      "\n\nহ্যাশট্যাগ:\n" + result.hashtags.join(" ")
+      "Title:\n" + result.youtube.title +
+      "\n\nDescription:\n" + result.youtube.description +
+      "\n\nTags:\n" + result.youtube.tags.join(", ")
     );
-  } else {
-    alert(result.message);
   }
-}
 
-document.addEventListener("DOMContentLoaded", function() {
-  console.log("AI Social Manager Ready");
+};
+
+window.App = App;
+
+document.addEventListener("DOMContentLoaded", () => {
+  App.init();
 });

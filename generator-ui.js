@@ -7,6 +7,7 @@ const GeneratorUI = {
 
     container.innerHTML = `
       <h2>AI Content Generator</h2>
+
       <p>ভিডিও বা পোস্টের বিষয় লিখুন</p>
 
       <textarea id="generatorTopic"
@@ -17,9 +18,24 @@ const GeneratorUI = {
 
       <br><br>
 
+      <label for="generatorLanguage">Content Language</label>
+
+      <select id="generatorLanguage"
+        style="width:100%;padding:12px;border-radius:8px;">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+        <option value="as">অসমীয়া</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ur">اردو</option>
+      </select>
+
+      <br><br>
+
       <button id="generateButton">
-        Generate Content
+        Generate AI Content
       </button>
+
+      <p id="generatorStatus"></p>
 
       <div id="generatorResults"></div>
     `;
@@ -37,10 +53,12 @@ const GeneratorUI = {
         area.value = text;
         document.body.appendChild(area);
         area.select();
-        const copied = document.execCommand("copy");
-        area.remove();
 
-        if (!copied) throw new Error("Copy failed");
+        if (!document.execCommand("copy")) {
+          throw new Error("Copy failed");
+        }
+
+        area.remove();
       }
 
       alert("কপি হয়েছে!");
@@ -49,82 +67,144 @@ const GeneratorUI = {
     }
   },
 
-  generate() {
-    const topic = document.getElementById("generatorTopic").value;
-    const result = AIGenerator.generate(topic);
+  addSection(container, heading, fields) {
+    const card = document.createElement("div");
+    card.className = "card";
 
-    if (!result) return;
+    const title = document.createElement("h3");
+    title.textContent = heading;
+    card.appendChild(title);
 
-    const output = document.getElementById("generatorResults");
+    fields.forEach(field => {
+      const label = document.createElement("p");
+      label.textContent = field.label;
+      card.appendChild(label);
 
-    output.innerHTML = `
-      <div class="card">
-        <h3>YouTube SEO</h3>
+      const value = document.createElement("p");
+      value.textContent = Array.isArray(field.value)
+        ? field.value.join(", ")
+        : (field.value || "Content পাওয়া যায়নি");
 
-        <p><b>Title:</b></p>
-        <p id="ytTitle"></p>
-        <button id="copyTitle">Copy Title</button>
+      card.appendChild(value);
 
-        <p><b>Description:</b></p>
-        <p id="ytDescription"></p>
-        <button id="copyDescription">Copy Description</button>
+      const button = document.createElement("button");
+      button.textContent = "Copy " + field.label;
 
-        <p><b>Tags:</b></p>
-        <p id="ytTags"></p>
-        <button id="copyTags">Copy Tags</button>
-      </div>
+      button.addEventListener("click", () => {
+        this.copyText(
+          Array.isArray(field.value)
+            ? field.value.join(", ")
+            : (field.value || "")
+        );
+      });
 
-      <div class="card">
-        <h3>Facebook Caption</h3>
-        <p id="fbCaption"></p>
-        <button id="copyFacebook">Copy Caption</button>
-      </div>
+      card.appendChild(button);
+    });
 
-      <div class="card">
-        <h3>Instagram Caption</h3>
-        <p id="igCaption"></p>
-        <button id="copyInstagram">Copy Caption</button>
+    container.appendChild(card);
+  },
 
-        <p id="igHashtags"></p>
-        <button id="copyHashtags">Copy Hashtags</button>
-      </div>
-    `;
+  async generate() {
+    const topic =
+      document.getElementById("generatorTopic").value.trim();
 
-    document.getElementById("ytTitle").textContent =
-      result.youtube.title;
+    const language =
+      document.getElementById("generatorLanguage").value;
 
-    document.getElementById("ytDescription").textContent =
-      result.youtube.description;
+    const button =
+      document.getElementById("generateButton");
 
-    document.getElementById("ytTags").textContent =
-      result.youtube.tags.join(", ");
+    const status =
+      document.getElementById("generatorStatus");
 
-    document.getElementById("fbCaption").textContent =
-      result.facebook.caption;
+    const output =
+      document.getElementById("generatorResults");
 
-    document.getElementById("igCaption").textContent =
-      result.instagram.caption;
+    if (!topic) {
+      alert("আগে ভিডিও বা পোস্টের বিষয় লিখুন।");
+      return;
+    }
 
-    document.getElementById("igHashtags").textContent =
-      result.instagram.hashtags.join(" ");
+    button.disabled = true;
+    button.textContent = "Generating...";
+    status.textContent = "AI Content তৈরি হচ্ছে, অপেক্ষা করুন...";
+    output.innerHTML = "";
 
-    document.getElementById("copyTitle").onclick =
-      () => this.copyText(result.youtube.title);
+    try {
+      const result = await AIGenerator.generate(
+        topic,
+        language,
+        "all"
+      );
 
-    document.getElementById("copyDescription").onclick =
-      () => this.copyText(result.youtube.description);
+      if (!result) return;
 
-    document.getElementById("copyTags").onclick =
-      () => this.copyText(result.youtube.tags.join(", "));
+      output.innerHTML = "";
 
-    document.getElementById("copyFacebook").onclick =
-      () => this.copyText(result.facebook.caption);
+      this.addSection(output, "YouTube SEO", [
+        {
+          label: "বাংলা / Selected Title",
+          value: result.youtube?.title
+        },
+        {
+          label: "English Title",
+          value: result.youtube?.title_english
+        },
+        {
+          label: "বাংলা / Selected Description",
+          value: result.youtube?.description
+        },
+        {
+          label: "English Description",
+          value: result.youtube?.description_english
+        },
+        {
+          label: "Tags",
+          value: result.youtube?.tags
+        }
+      ]);
 
-    document.getElementById("copyInstagram").onclick =
-      () => this.copyText(result.instagram.caption);
+      this.addSection(output, "Facebook", [
+        {
+          label: "বাংলা / Selected Caption",
+          value: result.facebook?.caption
+        },
+        {
+          label: "English Caption",
+          value: result.facebook?.caption_english
+        }
+      ]);
 
-    document.getElementById("copyHashtags").onclick =
-      () => this.copyText(result.instagram.hashtags.join(" "));
+      this.addSection(output, "Instagram", [
+        {
+          label: "বাংলা / Selected Caption",
+          value: result.instagram?.caption
+        },
+        {
+          label: "English Caption",
+          value: result.instagram?.caption_english
+        },
+        {
+          label: "Hashtags",
+          value: result.instagram?.hashtags
+        },
+        {
+          label: "English Hashtags",
+          value: result.instagram?.hashtags_english
+        }
+      ]);
+
+      status.textContent = "AI Content তৈরি হয়েছে!";
+
+    } catch (error) {
+      console.error(error);
+      status.textContent =
+        "সমস্যা হয়েছে: " + error.message;
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Generate AI Content";
+    }
   }
 
 };
